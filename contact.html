@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contact the Startup Finance Glossary team for support, term suggestions, or partnership inquiries.">
+    <title>Contact | Startup Finance Glossary</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                💰 Finance Glossary
+            </a>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                ☰
+            </button>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="glossary.html">Glossary</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="quizzes.html">Quizzes & Tools</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li>
+                    <div class="theme-toggle" id="themeToggle">
+                        <div class="theme-toggle-slider">🌙</div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="navbar-search">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search terms...">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="section">
+        <div class="container text-center">
+            <h1>Get in Touch</h1>
+            <p style="font-size: 1.25rem; max-width: 800px; margin: 0 auto;">Have a term suggestion or feedback? We'd
+                love to hear from you.</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container container-narrow">
+            <div class="card slide-up">
+                <form id="contactForm" class="card-body">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Name</label>
+                        <input type="text" id="name" name="name" class="form-input" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" required
+                            placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="subject">Subject</label>
+                        <select id="subject" name="subject" class="form-select">
+                            <option value="suggestion">Suggest a New Term</option>
+                            <option value="feedback">General Feedback</option>
+                            <option value="support">Technical Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="message">Message</label>
+                        <textarea id="message" name="message" class="form-textarea" required
+                            placeholder="How can we help you?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+
+            <div class="text-center mt-xl fade-in" style="animation-delay: 0.2s;">
+                <h3>Other Ways to Connect</h3>
+                <div class="flex-center mt-md" style="gap: 1.5rem;">
+                    <a href="#" class="social-link"
+                        style="color: var(--text-primary); font-size: 1.125rem; display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+                        <span>📧</span> support@financeglossary.com
+                    </a>
+                    <a href="#" class="social-link"
+                        style="color: var(--text-primary); font-size: 1.125rem; display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+                        <span>🐦</span> @StartFinanceGlossary
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Startup Finance Glossary. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/dark-mode.js"></script>
+</body>
+
+</html>

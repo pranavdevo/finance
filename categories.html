@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore startup finance terms by category: Funding, Valuation, Equity, Exits, and more.">
+    <title>Categories | Startup Finance Glossary</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <style>
+        .category-hero {
+            text-align: center;
+            padding: var(--spacing-xl) 0;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+        }
+
+        .category-grid {
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .category-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            transition: all var(--transition-slow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .cat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 102, 204, 0.1);
+            color: var(--primary-blue);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: var(--spacing-md);
+            transition: all var(--transition-base);
+        }
+
+        .category-card:hover .cat-icon {
+            background: var(--primary-blue);
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .cat-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cat-desc {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+            flex-grow: 1;
+        }
+
+        .cat-links {
+            list-style: none;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .cat-links li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .cat-links li::before {
+            content: '•';
+            color: var(--primary-blue);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .cat-links a {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .cat-links a:hover {
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                💰 Finance Glossary
+            </a>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                ☰
+            </button>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="glossary.html">Glossary</a></li>
+                <li><a href="categories.html" class="active">Categories</a></li>
+                <li><a href="quizzes.html">Quizzes & Tools</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="theme-toggle" id="themeToggle">
+                        <div class="theme-toggle-slider">🌙</div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="navbar-search">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search terms...">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="category-hero">
+        <div class="container text-center">
+            <h1>Browse by Category</h1>
+            <p>Explore financial terms organized by topic to master specific areas of startup business.</p>
+        </div>
+    </section>
+
+    <!-- Categories Grid -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="grid grid-3 category-grid">
+
+                <!-- Funding & Rounds -->
+                <div class="category-card fade-in">
+                    <div class="cat-icon">💸</div>
+                    <h2 class="cat-title">Funding & Rounds</h2>
+                    <p class="cat-desc">Everything related to raising capital, from angel investors to IPOs.</p>
+                    <ul class="cat-links">
+                        <li><a href="glossary.html#angel-round">Angel Round</a></li>
+                        <li><a href="glossary.html#seed-funding">Seed Funding</a></li>
+                        <li><a href="glossary.html#series-a-funding">Series A Funding</a></li>
+                        <li><a href="glossary.html#bridge-financing">Bridge Financing</a></li>
+                        <li><a href="glossary.html#down-round">Down Round</a></li>
+                    </ul>
+                    <a href="glossary.html#funding" class="btn btn-outline btn-sm">View All Funding Terms</a>
+                </div>
+
+                <!-- Valuation & Metrics -->
+                <div class="category-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="cat-icon">📊</div>
+                    <h2 class="cat-title">Valuation & Metrics</h2>
+                    <p class="cat-desc">Key performance indicators and methods for valuing companies.</p>
+                    <ul class="cat-links">
+                        <li><a href="glossary.html#pre-money-valuation">Pre-Money Valuation</a></li>
+                        <li><a href="glossary.html#burn-rate">Burn Rate</a></li>
+                        <li><a href="glossary.html#cac">CAC (Acquisition Cost)</a></li>
+                        <li><a href="glossary.html#ltv">LTV (Lifetime Value)</a></li>
+                        <li><a href="glossary.html#arr">ARR (Annual Recurring Revenue)</a></li>
+                    </ul>
+                    <a href="glossary.html#valuation" class="btn btn-outline btn-sm">View All Metrics</a>
+                </div>
+
+                <!-- Equity & Ownership -->
+                <div class="category-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="cat-icon">🍰</div>
+                    <h2 class="cat-title">Equity & Ownership</h2>
+                    <p class="cat-desc">Shares, options, and how ownership is distributed and protected.</p>
+                    <ul class="cat-links">
+                        <li><a href="glossary.html#cap-table">Cap Table</a></li>
+                        <li><a href="glossary.html#vesting-schedule">Vesting Schedule</a></li>
+                        <li><a href="glossary.html#dilution">Dilution</a></li>
+                        <li><a href="glossary.html#common-stock">Common Stock</a></li>
+                        <li><a href="glossary.html#esop">ESOP (Option Pool)</a></li>
+                    </ul>
+                    <a href="glossary.html#equity" class="btn btn-outline btn-sm">View All Equity Terms</a>
+                </div>
+
+                <!-- Investment Types -->
+                <div class="category-card fade-in" style="animation-delay: 0.3s;">
+                    <div class="cat-icon">🤝</div>
+                    <h2 class="cat-title">Investment Types</h2>
+                    <p class="cat-desc">Different vehicles and agreements for investing in startups.</p>
+                    <ul class="cat-links">
+                        <li><a href="glossary.html#convertible-note">Convertible Note</a></li>
+                        <li><a href="glossary.html#safe">SAFE</a></li>
+                        <li><a href="glossary.html#venture-capital">Venture Capital</a></li>
+                        <li><a href="glossary.html#venture-debt">Venture Debt</a></li>
+                        <li><a href="glossary.html#crowdfunding">Crowdfunding</a></li>
+                    </ul>
+                    <a href="glossary.html#investment" class="btn btn-outline btn-sm">View All Types</a>
+                </div>
+
+                <!-- Exits & Liquidity -->
+                <div class="category-card fade-in" style="animation-delay: 0.4s;">
+                    <div class="cat-icon">🏁</div>
+                    <h2 class="cat-title">Exits & Liquidity</h2>
+                    <p class="cat-desc">How investors and founders realize returns on their investment.</p>
+                    <ul class="cat-links">
+                        <li><a href="glossary.html#acquisition">Acquisition</a></li>
+                        <li><a href="glossary.html#ipo">IPO</a></li>
+                        <li><a href="glossary.html#liquidation-preference">Liquidation Preference</a></li>
+                        <li><a href="glossary.html#lock-up-period">Lock-up Period</a></li>
+                        <li><a href="glossary.html#secondary-sale">Secondary Sale</a></li>
+                    </ul>
+                    <a href="glossary.html#exits" class="btn btn-outline btn-sm">View All Exit Terms</a>
+                </div>
+
+                <!-- General Finance -->
+                <div class="category-card fade-in" style="animation-delay: 0.5s;">
+                    <div class="cat-icon">💼</div>
+                    <h2 class="cat-title">General Finance</h2>
+                    <p class="cat-desc">Fundamental accounting and financial concepts for business.</p>
+                    <ul class="cat-links">
+                        <li><a href="glossary.html#balance-sheet">Balance Sheet</a></li>
+                        <li><a href="glossary.html#cash-flow">Cash Flow</a></li>
+                        <li><a href="glossary.html#ebitda">EBITDA</a></li>
+                        <li><a href="glossary.html#gross-margin">Gross Margin</a></li>
+                        <li><a href="glossary.html#operating-expenses">Operating Expenses</a></li>
+                    </ul>
+                    <a href="glossary.html#general" class="btn btn-outline btn-sm">View General Terms</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About</h3>
+                    <p>A free educational resource empowering entrepreneurs and investors with essential financial
+                        knowledge.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon">𝕏</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">f</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="glossary.html">Glossary A-Z</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="quizzes.html">Quizzes & Tools</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Get weekly updates on new terms and articles</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" class="form-input" required>
+                        <button type="submit" class="btn btn-primary"
+                            style="margin-top: 0.5rem; width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Startup Finance Glossary. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/dark-mode.js"></script>
+</body>
+
+</html>

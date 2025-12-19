@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Test your startup finance knowledge with quizzes and use our interactive calculators for Burn Rate, LTV, and Dilution.">
+    <title>Quizzes & Tools | Startup Finance Glossary</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/quizzes.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                💰 Finance Glossary
+            </a>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                ☰
+            </button>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="glossary.html">Glossary</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="quizzes.html" class="active">Quizzes & Tools</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="theme-toggle" id="themeToggle">
+                        <div class="theme-toggle-slider">🌙</div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="navbar-search">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search terms...">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="section">
+        <div class="container text-center">
+            <h1>Interactive Tools</h1>
+            <p style="font-size: 1.25rem; max-width: 800px; margin: 0 auto;">Test your knowledge and plan your
+                financials with our free calculators.</p>
+        </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="container">
+        <div class="tabs flex-center mb-xl" style="gap: 1rem;">
+            <button class="btn btn-primary active" id="tabQuiz">Knowledge Quiz</button>
+            <button class="btn btn-outline" id="tabCalculators">Financial Calculators</button>
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <section id="quizSection" class="section" style="padding-top: 0;">
+        <div class="container quiz-container">
+            <div id="quizStartCard" class="card text-center slide-up">
+                <div class="card-body">
+                    <span style="font-size: 4rem;">🎓</span>
+                    <h2 class="mt-md">Test Your Startup Finance IQ</h2>
+                    <p class="mb-lg">Take our 10-question challenge to see if you're ready to pitch to VCs.</p>
+                    <button id="startQuizBtn" class="btn btn-primary btn-lg">Start Quiz</button>
+                </div>
+            </div>
+
+            <div id="quizApp" style="display: none;">
+                <div class="quiz-info">
+                    <div class="quiz-question-number">Question <span id="currentQuestionNum">1</span>/10</div>
+                    <div class="quiz-score">Score: <span id="currentScore">0</span></div>
+                </div>
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="progressBar" style="width: 10%;"></div>
+                </div>
+
+                <div id="questionContainer">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="quiz-results" id="quizResults" style="display: none;">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculators Section -->
+    <section id="calculatorsSection" class="section" style="padding-top: 0; display: none;">
+        <div class="container">
+            <div class="tools-grid">
+
+                <!-- Burn Rate Calculator -->
+                <div class="calculator-card fade-in">
+                    <div class="calculator-header">
+                        <div class="calculator-icon">🔥</div>
+                        <h3 class="calculator-title">Burn Rate Calculator</h3>
+                        <p class="calculator-description">Calculate your monthly net burn and runway.</p>
+                    </div>
+                    <div class="calculator-inputs">
+                        <div class="input-group">
+                            <label class="input-label">Current Cash Balance ($)</label>
+                            <input type="number" id="calcBurnCash" class="input-field" placeholder="e.g. 500000">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Monthly Revenues ($)</label>
+                            <input type="number" id="calcBurnRevenue" class="input-field" placeholder="e.g. 10000">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Monthly Expenses ($)</label>
+                            <input type="number" id="calcBurnExpenses" class="input-field" placeholder="e.g. 60000">
+                        </div>
+                        <button id="btnCalcBurn" class="calculate-btn">Calculate Runway</button>
+                    </div>
+                    <div id="resultBurn" class="calculator-result">
+                        <div class="result-label">Estimated Runway</div>
+                        <div class="result-value" id="valRunway">-- months</div>
+                        <div class="result-description" id="descRunway">Enter details to calculate</div>
+                        <div id="gaugeRunway" class="result-indicator"></div>
+                    </div>
+                </div>
+
+                <!-- LTV:CAC Calculator -->
+                <div class="calculator-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="calculator-header">
+                        <div class="calculator-icon">⚖️</div>
+                        <h3 class="calculator-title">LTV:CAC Ratio</h3>
+                        <p class="calculator-description">Measure the health of your unit economics.</p>
+                    </div>
+                    <div class="calculator-inputs">
+                        <div class="input-group">
+                            <label class="input-label">Lifetime Value (LTV) ($)</label>
+                            <input type="number" id="calcLtvValue" class="input-field" placeholder="e.g. 1500">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Acquisition Cost (CAC) ($)</label>
+                            <input type="number" id="calcCacCost" class="input-field" placeholder="e.g. 300">
+                        </div>
+                        <button id="btnCalcRatio" class="calculate-btn">Calculate Ratio</button>
+                    </div>
+                    <div id="resultRatio" class="calculator-result">
+                        <div class="result-label">LTV:CAC Ratio</div>
+                        <div class="result-value" id="valRatio">--:1</div>
+                        <div class="result-description" id="descRatio">Enter details to calculate</div>
+                        <div id="gaugeRatio" class="result-indicator"></div>
+                    </div>
+                </div>
+
+                <!-- Dilution Simulator -->
+                <div class="calculator-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="calculator-header">
+                        <div class="calculator-icon">🍰</div>
+                        <h3 class="calculator-title">Dilution Check</h3>
+                        <p class="calculator-description">Estimate ownership after a funding round.</p>
+                    </div>
+                    <div class="calculator-inputs">
+                        <div class="input-group">
+                            <label class="input-label">Your Current Ownership (%)</label>
+                            <input type="number" id="calcDilutionOwn" class="input-field" placeholder="e.g. 100">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Investment Amount ($)</label>
+                            <input type="number" id="calcDilutionInvest" class="input-field" placeholder="e.g. 1000000">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Pre-Money Valuation ($)</label>
+                            <input type="number" id="calcDilutionVal" class="input-field" placeholder="e.g. 4000000">
+                        </div>
+                        <button id="btnCalcDilution" class="calculate-btn">Calculate Impact</button>
+                    </div>
+                    <div id="resultDilution" class="calculator-result">
+                        <div class="result-label">Your New Ownership</div>
+                        <div class="result-value" id="valDilution">--%</div>
+                        <div class="result-description" id="descDilution">Post-Money Val: --</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About</h3>
+                    <p>A free educational resource empowering entrepreneurs and investors with essential financial
+                        knowledge.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon">𝕏</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">f</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="glossary.html">Glossary A-Z</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="quizzes.html">Quizzes & Tools</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Get weekly updates</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" class="form-input" required>
+                        <button type="submit" class="btn btn-primary"
+                            style="margin-top: 0.5rem; width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Startup Finance Glossary. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/calculators.js"></script>
+
+    <script>
+        // Tab switching logic
+        document.getElementById('tabQuiz').addEventListener('click', function () {
+            this.classList.add('active');
+            this.classList.remove('btn-outline');
+            this.classList.add('btn-primary');
+
+            document.getElementById('tabCalculators').classList.remove('active');
+            document.getElementById('tabCalculators').classList.add('btn-outline');
+            document.getElementById('tabCalculators').classList.remove('btn-primary');
+
+            document.getElementById('quizSection').style.display = 'block';
+            document.getElementById('calculatorsSection').style.display = 'none';
+        });
+
+        document.getElementById('tabCalculators').addEventListener('click', function () {
+            this.classList.add('active');
+            this.classList.remove('btn-outline');
+            this.classList.add('btn-primary');
+
+            document.getElementById('tabQuiz').classList.remove('active');
+            document.getElementById('tabQuiz').classList.add('btn-outline');
+            document.getElementById('tabQuiz').classList.remove('btn-primary');
+
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('calculatorsSection').style.display = 'block';
+        });
+    </script>
+</body>
+
+</html>

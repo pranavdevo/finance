@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Browse our comprehensive A-Z glossary of startup finance terms. Detailed definitions, examples, and pro tips for entrepreneurs.">
+    <title>Glossary A-Z | Startup Finance Glossary</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/glossary.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                💰 Finance Glossary
+            </a>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                ☰
+            </button>
+
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="glossary.html" class="active">Glossary</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="quizzes.html">Quizzes & Tools</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <div class="theme-toggle" id="themeToggle">
+                        <div class="theme-toggle-slider">🌙</div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="navbar-search">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search terms...">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="section" style="padding-bottom: 0;">
+        <div class="container text-center">
+            <h1>Glossary A-Z</h1>
+            <p style="font-size: 1.25rem; max-width: 800px; margin: 0 auto;">Browse over 200 essential startup finance
+                terms defined for entrepreneurs and investors.</p>
+        </div>
+    </section>
+
+    <!-- Alphabet Navigation -->
+    <nav class="alphabet-nav">
+        <div class="alphabet-nav-container" id="alphabetNav">
+            <!-- Populated by JS -->
+        </div>
+    </nav>
+
+    <!-- Bookmarks Link -->
+    <div class="container text-right mb-md">
+        <button id="showBookmarksBtn" class="btn btn-outline btn-sm">
+            ❤️ View My Bookmarks <span id="bookmarkCount" class="badge">0</span>
+        </button>
+    </div>
+
+    <!-- Terms Container -->
+    <section class="section" style="padding-top: var(--spacing-lg);">
+        <div class="container terms-container" id="termsContainer">
+            <!-- Terms populated by JS -->
+            <div class="text-center">
+                <div class="loading-spinner"></div>
+                <p>Loading definitions...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About</h3>
+                    <p>A free educational resource empowering entrepreneurs and investors with essential financial
+                        knowledge.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon">𝕏</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">f</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="glossary.html">Glossary A-Z</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="quizzes.html">Quizzes & Tools</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Get weekly updates on new terms and articles</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" class="form-input" required>
+                        <button type="submit" class="btn btn-primary"
+                            style="margin-top: 0.5rem; width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Startup Finance Glossary. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/dark-mode.js"></script>
+    <script src="js/bookmark.js"></script>
+    <script src="js/glossary.js"></script>
+</body>
+
+</html>
